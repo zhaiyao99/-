@@ -166,7 +166,7 @@
       <img src="favicon.svg" alt="">
       <b>NOVA</b>
     </a>
-    <a class="back" href="index.html">← 返回计算器</a>
+    <a class="back" href="https://github.com/zhaiyao99/-/releases/tag/v1.0.0" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
   </div>
 
   <section class="card">
@@ -184,9 +184,9 @@
       </div>
       <div class="meta">
         <strong>完整包 <span class="tag">推荐</span></strong>
-        <span>源码 + README + 单文件版 · <span data-size="release/nova-calculator.zip">约 38 KB</span> · ZIP</span>
+        <span>源码 + README + 单文件版 · 约 45 KB · ZIP（来自 GitHub）</span>
       </div>
-      <a class="btn" href="release/nova-calculator.zip" download>
+      <a class="btn" href="https://github.com/zhaiyao99/-/archive/refs/tags/v1.0.0.zip">
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 15.5h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         下载压缩包
       </a>
@@ -201,9 +201,9 @@
       </div>
       <div class="meta">
         <strong>单文件版</strong>
-        <span>全部代码内联在一个 HTML 里 · <span data-size="release/nova-calculator-standalone.html">约 68 KB</span> · 双击即用</span>
+        <span>全部代码内联在一个 HTML 里 · 约 65 KB · 双击即用</span>
       </div>
-      <a class="btn" href="release/nova-calculator-standalone.html" download="nova-calculator.html">
+      <a class="btn" href="https://github.com/zhaiyao99/-/blob/v1.0.0/nova-calculator.html?raw=true">
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 15.5h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         下载单文件
       </a>
@@ -231,20 +231,7 @@
 
 <script>
   // 直接下载链接（当前预览域名）
-  var zipUrl = new URL('release/nova-calculator.zip', location.href).href;
-  document.getElementById('directLink').value = zipUrl;
-
-  // 读取真实文件大小（不支持 fetch 时保留文案里的默认值）
-  if (typeof fetch === 'function') {
-    document.querySelectorAll('[data-size]').forEach(function (el) {
-      fetch(el.dataset.size, { method: 'HEAD' })
-        .then(function (res) {
-          var len = Number(res.headers.get('content-length'));
-          if (len > 0) el.textContent = (len / 1024).toFixed(1) + ' KB';
-        })
-        .catch(function () {});
-    });
-  }
+  document.getElementById('directLink').value = 'https://github.com/zhaiyao99/-/archive/refs/tags/v1.0.0.zip';
 
   var toastEl = document.getElementById('toast');
   var timer = null;
