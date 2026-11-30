@@ -27,6 +27,8 @@ node build.js
 | `nova-calculator-standalone.html` | **单文件版**，CSS/JS/图标全部内联，双击即可使用，适合微信/邮件发送 |
 | `nova-calculator/` | 多文件版（源码结构清晰，便于二次开发） |
 
+仓库根目录的 `nova-calculator.html` 始终是最新构建出的单文件版，可直接下载使用。
+
 本地打开：双击 `index.html`（或 `standalone.html`）即可，无需 Node、无需构建、无需联网。
 
 部署上线：把 `release/nova-calculator/` 整个目录拖到任意静态托管即可（Vercel / Netlify / GitHub Pages / 对象存储 / Nginx）。

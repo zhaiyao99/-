@@ -94,6 +94,8 @@ fs.writeFileSync(path.join(appDir, 'index.html'), sourceIndex());
 const standalone = buildStandalone();
 fs.writeFileSync(path.join(appDir, 'standalone.html'), standalone);
 fs.writeFileSync(path.join(releaseDir, 'nova-calculator-standalone.html'), standalone);
+// 仓库根目录也放一份最新单文件版，方便直接从 GitHub 下载
+fs.writeFileSync(path.join(root, 'nova-calculator.html'), standalone);
 
 zip(appDir, path.join(releaseDir, 'nova-calculator.zip'));
 
@@ -102,3 +104,4 @@ console.log('打包完成：');
 console.log('  release/nova-calculator.zip                ' + size(path.join(releaseDir, 'nova-calculator.zip')));
 console.log('  release/nova-calculator-standalone.html    ' + size(path.join(releaseDir, 'nova-calculator-standalone.html')));
 console.log('  release/nova-calculator/                   ' + SOURCE_FILES.length + ' 个源文件 + standalone.html');
+console.log('  nova-calculator.html (仓库根目录)           ' + size(path.join(root, 'nova-calculator.html')));
