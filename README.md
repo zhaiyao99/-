@@ -13,6 +13,29 @@ python3 -m http.server 8000        # 然后访问 http://localhost:8000
 npx serve .
 ```
 
+## 打包 / 下载
+
+```bash
+node build.js
+```
+
+会在 `release/` 下生成三种形态，按需取用：
+
+| 文件 | 用途 |
+| --- | --- |
+| `nova-calculator.zip` | 完整压缩包，解压后是 `nova-calculator/` 文件夹 |
+| `nova-calculator-standalone.html` | **单文件版**，CSS/JS/图标全部内联，双击即可使用，适合微信/邮件发送 |
+| `nova-calculator/` | 多文件版（源码结构清晰，便于二次开发） |
+
+本地打开：双击 `index.html`（或 `standalone.html`）即可，无需 Node、无需构建、无需联网。
+
+部署上线：把 `release/nova-calculator/` 整个目录拖到任意静态托管即可（Vercel / Netlify / GitHub Pages / 对象存储 / Nginx）。
+
+```bash
+# 例如本机快速起服务
+cd release/nova-calculator && python3 -m http.server 8080
+```
+
 ## 特性
 
 - **实时预览**：每次按键都即时求值，算式在上、结果在下，输入过程一目了然。
