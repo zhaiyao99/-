@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06070a">
+<meta name="description" content="NOVA 精密计算器 —— 支持科学函数、实时预览、历史记录与键盘操作的现代网页计算器。">
+<title>NOVA · 精密计算器</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script>
+  /* 在首帧前应用主题，避免闪烁 */
+  try {
+    if (JSON.parse(localStorage.getItem('nova.theme.v1')) === 'light') {
+      document.documentElement.dataset.theme = 'light';
+    }
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div class="aurora" aria-hidden="true">
+  <span class="blob blob-a"></span>
+  <span class="blob blob-b"></span>
+  <span class="blob blob-c"></span>
+  <div class="grain"></div>
+</div>
+
+<noscript>
+  <p class="noscript">NOVA 计算器需要 JavaScript 才能运行。<br>请在浏览器设置中启用后刷新页面。</p>
+</noscript>
+
+<main class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="1.25" y="1.25" width="29.5" height="29.5" rx="9" stroke="url(#lg)" stroke-width="1.5"/>
+        <path d="M10 22V10l12 12V10" stroke="url(#lg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="lg" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#b3a6ff"/><stop offset="1" stop-color="#5ec8ff"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">NOVA</span>
+        <span class="brand-sub">Precision Calculator</span>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="pill-btn" id="sciBtn" type="button" aria-pressed="true" title="显示 / 隐藏科学函数">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 15l4-10 3 6 2-3 5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>科学</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换明暗主题" title="切换主题">
+        <svg class="ico-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 11.6A6.8 6.8 0 0 1 8.4 3.5 7 7 0 1 0 16.5 11.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="ico-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.5"/><path d="M10 2v1.6M10 16.4V18M18 10h-1.6M3.6 10H2M15.6 4.4l-1.1 1.1M5.5 14.5l-1.1 1.1M15.6 15.6l-1.1-1.1M5.5 5.5 4.4 4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <section class="calc-card" aria-label="计算器">
+      <div class="display" id="display">
+        <div class="display-bar">
+          <button class="chip" id="angleBtn" type="button" title="切换角度单位（DEG / RAD）">
+            <span id="angleLabel">DEG</span>
+          </button>
+          <span class="live-dot" id="liveDot" aria-hidden="true"></span>
+          <div class="spacer"></div>
+          <button class="icon-btn tiny" id="copyBtn" type="button" aria-label="复制结果" title="复制结果">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="9.5" height="9.5" rx="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M13 7V5.2A2.2 2.2 0 0 0 10.8 3H5.2A2.2 2.2 0 0 0 3 5.2v5.6A2.2 2.2 0 0 0 5.2 13H7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="expr-line" id="exprLine">
+          <span id="exprText"></span><span class="caret" id="caret" aria-hidden="true"></span>
+        </div>
+        <div class="result-line" id="resultLine">
+          <span class="result" id="result">0</span>
+        </div>
+      </div>
+
+      <div class="sci-wrap" id="sciWrap">
+        <div class="sci-panel" id="sciPanel">
+          <button class="key fn" type="button" data-insert="sin(" data-label="sin">sin</button>
+          <button class="key fn" type="button" data-insert="cos(">cos</button>
+          <button class="key fn" type="button" data-insert="tan(">tan</button>
+          <button class="key fn" type="button" data-insert="ln(">ln</button>
+          <button class="key fn" type="button" data-insert="log(">log</button>
+          <button class="key fn" type="button" data-insert="sqrt(" aria-label="平方根">√</button>
+
+          <button class="key fn" type="button" data-insert="(">(</button>
+          <button class="key fn" type="button" data-insert=")">)</button>
+          <button class="key fn" type="button" data-insert="π">π</button>
+          <button class="key fn" type="button" data-insert="e">e</button>
+          <button class="key fn" type="button" data-insert="^2" aria-label="平方">x²</button>
+          <button class="key fn" type="button" data-insert="^" aria-label="幂">xʸ</button>
+
+          <button class="key fn wide" type="button" data-insert="!" aria-label="阶乘">x!</button>
+          <button class="key fn wide" type="button" data-insert="^-1" aria-label="倒数">1/x</button>
+          <button class="key fn wide" type="button" data-action="ans" aria-label="上一个结果">Ans</button>
+        </div>
+      </div>
+
+      <div class="keypad" id="keypad">
+        <button class="key fn action" type="button" data-action="clear" data-key="Escape">AC</button>
+        <button class="key fn action" type="button" data-action="back" data-key="Backspace" aria-label="退格">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7 6-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m12.5 9.5 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <button class="key fn action" type="button" data-insert="%" aria-label="百分比">%</button>
+        <button class="key op" type="button" data-insert="/" data-key="/" aria-label="除">&divide;</button>
+
+        <button class="key" type="button" data-insert="7" data-key="7">7</button>
+        <button class="key" type="button" data-insert="8" data-key="8">8</button>
+        <button class="key" type="button" data-insert="9" data-key="9">9</button>
+        <button class="key op" type="button" data-insert="*" data-key="*" aria-label="乘">&times;</button>
+
+        <button class="key" type="button" data-insert="4" data-key="4">4</button>
+        <button class="key" type="button" data-insert="5" data-key="5">5</button>
+        <button class="key" type="button" data-insert="6" data-key="6">6</button>
+        <button class="key op" type="button" data-insert="-" data-key="-" aria-label="减">&minus;</button>
+
+        <button class="key" type="button" data-insert="1" data-key="1">1</button>
+        <button class="key" type="button" data-insert="2" data-key="2">2</button>
+        <button class="key" type="button" data-insert="3" data-key="3">3</button>
+        <button class="key op" type="button" data-insert="+" data-key="+" aria-label="加">+</button>
+
+        <button class="key fn action" type="button" data-action="sign" aria-label="正负号">±</button>
+        <button class="key" type="button" data-insert="0" data-key="0">0</button>
+        <button class="key" type="button" data-insert="." data-key=".">.</button>
+        <button class="key eq" type="button" data-action="equals" data-key="Enter" aria-label="等于">=</button>
+      </div>
+    </section>
+
+    <aside class="history-card" aria-label="历史记录">
+      <header class="history-head">
+        <div class="history-title">
+          <h2>历史记录</h2>
+          <span class="badge" id="historyCount">0</span>
+        </div>
+        <button class="text-btn" id="clearHistory" type="button">清空</button>
+      </header>
+      <div class="history-list" id="historyList"></div>
+      <div class="history-empty" id="historyEmpty">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="17" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 4"/>
+          <path d="M24 15v9l6 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <p>还没有计算记录</p>
+        <span>按下 <kbd>=</kbd> 后，算式会自动留在这里</span>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <span>支持键盘直接输入</span>
+    <span class="dot" aria-hidden="true"></span>
+    <span><kbd>Enter</kbd> 计算 · <kbd>Esc</kbd> 清空 · <kbd>⌫</kbd> 退格</span>
+    <span class="dot" aria-hidden="true"></span>
+    <span>记录仅保存在本机</span>
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+<span class="sr-only" id="srStatus" role="status" aria-live="polite"></span>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
