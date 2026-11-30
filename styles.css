@@ -689,6 +689,14 @@ button { font-family: inherit; }
   animation: rise 0.8s var(--ease) 0.22s both;
 }
 .foot .dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.5; }
+.foot-link {
+  color: var(--accent-ink);
+  text-decoration: none;
+  padding-bottom: 1px;
+  border-bottom: 1px dashed rgba(139, 124, 255, 0.45);
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.foot-link:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
 .toast {
   position: fixed;

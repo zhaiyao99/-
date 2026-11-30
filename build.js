@@ -23,6 +23,10 @@ const SOURCE_FILES = ['index.html', 'styles.css', 'app.js', 'engine.js', 'favico
 
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
+// 仅供本地预览使用的入口（下载页），打包时自动移除
+const DEV_BLOCK = /[ \t]*<!-- dev:download -->[\s\S]*?<!-- \/dev:download -->\n?/g;
+const sourceIndex = () => read('index.html').replace(DEV_BLOCK, '');
+
 /* ------------------------------- 工具函数 ------------------------------- */
 
 function guardInline(code, file) {
@@ -40,7 +44,7 @@ function buildStandalone() {
 
   const iconUri = 'data:image/svg+xml,' + encodeURIComponent(icon);
 
-  let html = read('index.html');
+  let html = sourceIndex();
   const replacements = [
     [
       '<link rel="stylesheet" href="styles.css">',
@@ -82,8 +86,10 @@ fs.rmSync(releaseDir, { recursive: true, force: true });
 fs.mkdirSync(appDir, { recursive: true });
 
 for (const file of SOURCE_FILES) {
+  if (file === 'index.html') continue;
   fs.copyFileSync(path.join(root, file), path.join(appDir, file));
 }
+fs.writeFileSync(path.join(appDir, 'index.html'), sourceIndex());
 
 const standalone = buildStandalone();
 fs.writeFileSync(path.join(appDir, 'standalone.html'), standalone);
